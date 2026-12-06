@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dl1060p004frx"]
+
+[ext_resource type="Script" uid="uid://b3yhayb34mjuk" path="res://main_menu.gd" id="1_28flt"]
+
+[sub_resource type="GDScript" id="GDScript_28flt"]
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Main menu" type="Control" unique_id=1276829391]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_28flt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1272822629]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=1024421235]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=1327327084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+metadata/_edit_use_anchors_ = true
+
+[node name="Gametitle" type="Label" parent="ColorRect/VBoxContainer" unique_id=1662694092]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0.98586935, 0.98586947, 0.98586935, 1)
+theme_override_font_sizes/font_size = 64
+text = "[Game Name]"
+horizontal_alignment = 1
+
+[node name="Playbutton" type="Button" parent="ColorRect/VBoxContainer" unique_id=1086522970]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Play"
+script = SubResource("GDScript_28flt")
+
+[node name="Optionsbutton" type="Button" parent="ColorRect/VBoxContainer" unique_id=1192420252]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Options"
+
+[node name="Creditsbutton" type="Button" parent="ColorRect/VBoxContainer" unique_id=1662960704]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Credits"
+
+[node name="Quitbutton" type="Button" parent="ColorRect/VBoxContainer" unique_id=2024981340]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Quit"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/Playbutton" to="." method="_on_playbutton_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Optionsbutton" to="." method="_on_optionsbutton_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Creditsbutton" to="." method="_on_creditsbutton_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Quitbutton" to="." method="_on_quitbutton_pressed"]
