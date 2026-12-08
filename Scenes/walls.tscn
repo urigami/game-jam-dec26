@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bcjqhuvbpbjre"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bo1nx"]
+
+[node name="Walls" type="StaticBody2D" unique_id=730691274]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=295282827]
+position = Vector2(104, -6)
+shape = SubResource("RectangleShape2D_bo1nx")
+
+[node name="PLACEHOLDER ART" type="Polygon2D" parent="." unique_id=1452729610]
+color = Color(1, 0.38039216, 1, 1)
+polygon = PackedVector2Array(94, -16, 114, -16, 114, 4, 94, 4)
