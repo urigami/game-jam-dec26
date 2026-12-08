@@ -1,72 +1,5 @@
 [gd_scene format=3 uid="uid://f46j4kwnweca"]
 
-<<<<<<< HEAD
-[ext_resource type="Script" uid="uid://d3l8pcakuhkil" path="res://character_body_2d.gd" id="1_v0iea"]
-[ext_resource type="Texture2D" uid="uid://bavlah87htrgo" path="res://Assets/PlayerSprite/sprite/Boy&Girl-CharacterPack/Boy_Sheet.png" id="2_cvnsp"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(0, 0, 46, 46)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(46, 0, 46, 46)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(92, 0, 46, 46)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(138, 0, 46, 46)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(184, 0, 46, 46)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(230, 0, 46, 46)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_7ea7d"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6t5aa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vgqql")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fkybt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x3wgy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3smsa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8erm5")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
-size = Vector2(9, 24)
-
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=769875316]
-script = ExtResource("1_v0iea")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2048366897]
-sprite_frames = SubResource("SpriteFrames_7ea7d")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=299431286]
-position = Vector2(-0.5, 4)
-shape = SubResource("RectangleShape2D_cvnsp")
-=======
 [ext_resource type="Script" uid="uid://d3l8pcakuhkil" path="res://Scripts/character_body_2d.gd" id="1_v0iea"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
@@ -81,4 +14,3 @@ shape = SubResource("RectangleShape2D_ig7tw")
 polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1248566530]
->>>>>>> 9090e43 (Started puzzle blocks)

@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-[gd_scene format=3 uid="uid://mfwjf61ngeh"]
-
-[node name="Main" type="Node2D" unique_id=440201000]
-=======
 [gd_scene format=3 uid="uid://yfuh7qorpeu1"]
 
 [ext_resource type="PackedScene" uid="uid://f46j4kwnweca" path="res://Scenes/player.tscn" id="1_8gbba"]
@@ -40,4 +35,3 @@ color = Color(0.824719, 0.89198, 0.9956208, 1)
 polygon = PackedVector2Array(29, 13, 49, 13, 49, 33, 29, 33)
 
 [node name="Walls" parent="." unique_id=730691274 instance=ExtResource("2_jjvhh")]
->>>>>>> 9090e43 (Started puzzle blocks)
