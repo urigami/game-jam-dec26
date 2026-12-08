@@ -1,8 +1,21 @@
-[gd_scene format=3 uid="uid://yfuh7qorpeu1"]
+[gd_scene format=3 uid="uid://ba5kr7gtgk0hv"]
 
 [ext_resource type="Script" uid="uid://d3l8pcakuhkil" path="res://character_body_2d.gd" id="1_ig7tw"]
 
-[node name="Main" type="Node2D" unique_id=440201000]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1785561177]
+[node name="Main" type="Node2D" unique_id=1066650798]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=770260557]
 script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=32617471]
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="PLACEHOLDER ART" type="Polygon2D" parent="CharacterBody2D" unique_id=2108770220]
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1547492460]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1877375485]
+polygon = PackedVector2Array(5, -37, 30, -36, 30, -24, 46, -44, 9, -47)
