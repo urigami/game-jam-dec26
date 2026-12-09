@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://did8yiaspj4ku"]
+
+[ext_resource type="Script" uid="uid://nr62qlyiuyr" path="res://Scripts/Blocks/pushable_blocks.gd" id="1_g6yc6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+
+[node name="Pushable blocks" type="RigidBody2D" unique_id=186007028]
+collision_layer = 2
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+freeze_mode = 1
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 86.0
+angular_damp = 61.0
+script = ExtResource("1_g6yc6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=43463140]
+position = Vector2(39, 23)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="PLACEHOLDER ART" type="Polygon2D" parent="." unique_id=341849144]
+color = Color(0.824719, 0.89198, 0.9956208, 1)
+polygon = PackedVector2Array(29, 13, 49, 13, 49, 33, 29, 33)

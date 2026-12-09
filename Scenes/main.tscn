@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://yfuh7qorpeu1"]
+[gd_scene format=3 uid="uid://dh12ugwqgixmr"]
 
 [ext_resource type="PackedScene" uid="uid://f46j4kwnweca" path="res://Scenes/player.tscn" id="1_8gbba"]
 [ext_resource type="Script" uid="uid://nr62qlyiuyr" path="res://Scripts/Blocks/pushable_blocks.gd" id="2_8gbba"]
@@ -22,8 +22,8 @@ lock_rotation = true
 freeze_mode = 1
 contact_monitor = true
 max_contacts_reported = 4
-linear_damp = 5.5
-angular_damp = 8.5
+linear_damp = 86.0
+angular_damp = 61.0
 script = ExtResource("2_8gbba")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pushable blocks" unique_id=1915585264]
