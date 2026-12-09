@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ckjvkfxfwdygf"]
 
+[ext_resource type="Script" uid="uid://b3tjmr84tk3om" path="res://Scripts/credits.gd" id="1_r18jl"]
+
 [node name="Credits" type="Control" unique_id=156617541]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_r18jl")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1404791640]
 layout_mode = 1
@@ -45,3 +48,9 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "[Credit 2]"
 horizontal_alignment = 1
+
+[node name="Exit credits" type="Button" parent="VBoxContainer" unique_id=722966396]
+layout_mode = 2
+text = "Back to Menu"
+
+[connection signal="pressed" from="VBoxContainer/Exit credits" to="." method="_on_exit_credits_pressed"]

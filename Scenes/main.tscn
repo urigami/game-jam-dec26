@@ -4,14 +4,26 @@
 [ext_resource type="PackedScene" uid="uid://did8yiaspj4ku" path="res://Scenes/pushable_blocks.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://bcjqhuvbpbjre" path="res://Scenes/walls.tscn" id="2_jjvhh"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5hbe6"]
+
 [node name="Main" type="Node2D" unique_id=1066650798]
 
 [node name="CharacterBody2D" parent="." unique_id=540452287 instance=ExtResource("1_8gbba")]
 disable_mode = 2
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1877375485]
+[node name="REFERENCE OBJECT" type="Polygon2D" parent="." unique_id=1877375485]
 polygon = PackedVector2Array(5, -37, 30, -36, 30, -24, 46, -44, 9, -47)
 
 [node name="Pushable blocks" parent="." unique_id=186007028 instance=ExtResource("2_8gbba")]
 
 [node name="Walls" parent="." unique_id=730691274 instance=ExtResource("2_jjvhh")]
+
+[node name="Button" type="Area2D" parent="." unique_id=1259409961]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Button" unique_id=881675005]
+position = Vector2(171, 70)
+shape = SubResource("RectangleShape2D_5hbe6")
+
+[node name="PLACEHOLDER ART" type="Polygon2D" parent="Button" unique_id=1599549320]
+color = Color(1, 0.101960786, 0.12941177, 1)
+polygon = PackedVector2Array(161, 60, 181, 60, 181, 80, 161, 80)
