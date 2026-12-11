@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://yfuh7qorpeu1"]
 
 [ext_resource type="PackedScene" uid="uid://f46j4kwnweca" path="res://Scenes/player.tscn" id="1_8gbba"]
-[ext_resource type="Script" uid="uid://nr62qlyiuyr" path="res://Scripts/Blocks/pushable_blocks.gd" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://did8yiaspj4ku" path="res://Scenes/pushable_blocks.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://bcjqhuvbpbjre" path="res://Scenes/walls.tscn" id="2_jjvhh"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5hbe6"]
 
 [sub_resource type="Curve2D" id="Curve2D_8gbba"]
 _data = {
@@ -17,34 +17,28 @@ point_count = 4
 [node name="Main" type="Node2D" unique_id=1066650798]
 
 [node name="CharacterBody2D" parent="." unique_id=540452287 instance=ExtResource("1_8gbba")]
+z_index = 1
 disable_mode = 2
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1877375485]
+[node name="REFERENCE OBJECT" type="Polygon2D" parent="." unique_id=1877375485]
 position = Vector2(78, -55)
 polygon = PackedVector2Array(5, -37, 30, -36, 30, -24, 46, -44, 9, -47)
 
-[node name="Pushable blocks" type="RigidBody2D" parent="." unique_id=1599262784]
-collision_layer = 2
-gravity_scale = 0.0
-can_sleep = false
-lock_rotation = true
-freeze_mode = 1
-contact_monitor = true
-max_contacts_reported = 4
-linear_damp = 5.5
-angular_damp_mode = 1
-angular_damp = 38.5
-script = ExtResource("2_8gbba")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pushable blocks" unique_id=1915585264]
-position = Vector2(39, 23)
-shape = SubResource("RectangleShape2D_h2yge")
-
-[node name="PLACEHOLDER ART" type="Polygon2D" parent="Pushable blocks" unique_id=688327603]
-color = Color(0.824719, 0.89198, 0.9956208, 1)
-polygon = PackedVector2Array(29, 13, 49, 13, 49, 33, 29, 33)
+[node name="Pushable blocks" parent="." unique_id=186007028 instance=ExtResource("2_8gbba")]
+z_index = 1
+position = Vector2(-30, 0)
 
 [node name="Walls" parent="." unique_id=730691274 instance=ExtResource("2_jjvhh")]
+
+[node name="Button" type="Area2D" parent="." unique_id=1259409961]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Button" unique_id=881675005]
+position = Vector2(171, 70)
+shape = SubResource("RectangleShape2D_5hbe6")
+
+[node name="PLACEHOLDER ART" type="Polygon2D" parent="Button" unique_id=1599549320]
+color = Color(1, 0.101960786, 0.12941177, 1)
+polygon = PackedVector2Array(161, 60, 181, 60, 181, 80, 161, 80)
 
 [node name="Path2D" type="Path2D" parent="." unique_id=671724388]
 position = Vector2(-23, 0)

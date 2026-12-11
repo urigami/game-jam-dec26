@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dl1060p004frx"]
 
-[ext_resource type="Script" uid="uid://b3yhayb34mjuk" path="res://main_menu.gd" id="1_28flt"]
+[ext_resource type="Script" uid="uid://b3yhayb34mjuk" path="res://Scripts/main_menu.gd" id="1_28flt"]
 
 [sub_resource type="GDScript" id="GDScript_28flt"]
 script/source = "extends Button
@@ -60,7 +60,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 theme_override_colors/font_outline_color = Color(0.98586935, 0.98586947, 0.98586935, 1)
 theme_override_font_sizes/font_size = 64
-text = "[Game Name]"
+text = "Zombie Tower"
 horizontal_alignment = 1
 
 [node name="Playbutton" type="Button" parent="ColorRect/VBoxContainer" unique_id=1086522970]
