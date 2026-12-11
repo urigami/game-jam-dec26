@@ -81,7 +81,6 @@ max_contacts_reported = 4
 linear_damp = 86.0
 angular_damp = 61.0
 script = ExtResource("1_g6yc6")
-push_strength = null
 
 [node name="OfficeChair" type="AnimatedSprite2D" parent="." unique_id=1886385986]
 position = Vector2(0, -2.0000002)
@@ -94,4 +93,5 @@ frame_progress = 0.50580895
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_h2yge")
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

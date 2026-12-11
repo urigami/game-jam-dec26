@@ -1,8 +1,8 @@
 extends RigidBody2D
 
-
-@export var push_strength := 25
 @onready var animated_sprite: AnimatedSprite2D = $OfficeChair
+@export var push_strength := 25
+@onready var target_character: CharacterBody2D = $player
 func _ready() -> void:
 	pass # Replace with function body.
 
@@ -12,8 +12,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	
 	for body in get_colliding_bodies():
-		if body is CharacterBody2D:
-			animated_sprite.play()
+		if body == target_character:
 			var push_direction := (global_position-body.global_position).normalized()
 			apply_central_force(push_strength*push_direction)
 			
@@ -28,3 +27,8 @@ func _physics_process(delta: float) -> void:
 @warning_ignore("unused_parameter")
 func _on_body_exited(body: CharacterBody2D) -> void:
 	animated_sprite.stop()
+
+
+@warning_ignore("unused_parameter")
+func _on_body_entered(body: CharacterBody2D) -> void:
+	animated_sprite.play()
