@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dh12ugwqgixmr"]
+[gd_scene format=3 uid="uid://yfuh7qorpeu1"]
 
 [ext_resource type="PackedScene" uid="uid://f46j4kwnweca" path="res://Scenes/player.tscn" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://did8yiaspj4ku" path="res://Scenes/pushable_blocks.tscn" id="2_8gbba"]
@@ -9,12 +9,15 @@
 [node name="Main" type="Node2D" unique_id=1066650798]
 
 [node name="CharacterBody2D" parent="." unique_id=540452287 instance=ExtResource("1_8gbba")]
+z_index = 1
 disable_mode = 2
 
 [node name="REFERENCE OBJECT" type="Polygon2D" parent="." unique_id=1877375485]
 polygon = PackedVector2Array(5, -37, 30, -36, 30, -24, 46, -44, 9, -47)
 
 [node name="Pushable blocks" parent="." unique_id=186007028 instance=ExtResource("2_8gbba")]
+z_index = 1
+position = Vector2(-30, 0)
 
 [node name="Walls" parent="." unique_id=730691274 instance=ExtResource("2_jjvhh")]
 

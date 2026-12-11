@@ -1,8 +1,74 @@
 [gd_scene format=3 uid="uid://did8yiaspj4ku"]
 
 [ext_resource type="Script" uid="uid://nr62qlyiuyr" path="res://Scripts/Blocks/pushable_blocks.gd" id="1_g6yc6"]
+[ext_resource type="Texture2D" uid="uid://cnayewky7pmne" path="res://Assets/pushabelblockanimation/pushableblokanimation.png" id="2_gm4f7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2aeif"]
+atlas = ExtResource("2_gm4f7")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u302m"]
+atlas = ExtResource("2_gm4f7")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtaxn"]
+atlas = ExtResource("2_gm4f7")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kvnb"]
+atlas = ExtResource("2_gm4f7")
+region = Rect2(0, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jqlt"]
+atlas = ExtResource("2_gm4f7")
+region = Rect2(100, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvkuk"]
+atlas = ExtResource("2_gm4f7")
+region = Rect2(200, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sq636"]
+atlas = ExtResource("2_gm4f7")
+region = Rect2(0, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kuor"]
+atlas = ExtResource("2_gm4f7")
+region = Rect2(100, 200, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xx5pe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2aeif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u302m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtaxn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kvnb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jqlt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvkuk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sq636")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kuor")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 10.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(22, 23)
 
 [node name="Pushable blocks" type="RigidBody2D" unique_id=186007028]
 collision_layer = 2
@@ -15,11 +81,17 @@ max_contacts_reported = 4
 linear_damp = 86.0
 angular_damp = 61.0
 script = ExtResource("1_g6yc6")
+push_strength = null
+
+[node name="OfficeChair" type="AnimatedSprite2D" parent="." unique_id=1886385986]
+position = Vector2(0, -2.0000002)
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_xx5pe")
+animation = &"new_animation"
+frame_progress = 0.50580895
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=43463140]
-position = Vector2(39, 23)
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_h2yge")
 
-[node name="PLACEHOLDER ART" type="Polygon2D" parent="." unique_id=341849144]
-color = Color(0.824719, 0.89198, 0.9956208, 1)
-polygon = PackedVector2Array(29, 13, 49, 13, 49, 33, 29, 33)
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
