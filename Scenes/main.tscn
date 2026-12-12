@@ -1,67 +1,50 @@
-[gd_scene format=3 uid="uid://yfuh7qorpeu1"]
+[gd_scene format=3 uid="uid://mfwjf61ngeh"]
 
 [ext_resource type="PackedScene" uid="uid://f46j4kwnweca" path="res://Scenes/player.tscn" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://did8yiaspj4ku" path="res://Scenes/pushable_blocks.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://bcjqhuvbpbjre" path="res://Scenes/walls.tscn" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://cku1x6hhjelka" path="res://Scenes/enemy_scene.tscn" id="4_jjvhh"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_8gbba"]
+vertices = PackedVector2Array(279, 151.96094, -278.96094, 150.03125, -278.03125, -152.00781, 279, -152.97656)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-288, -162, 289, -163, 289, 162, -289, 160)])
+source_geometry_mode = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5hbe6"]
 
-[sub_resource type="Curve2D" id="Curve2D_8gbba"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -15, 2, 0, 0, 0, 0, -30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 4
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xx5pe"]
-
 [node name="Main" type="Node2D" unique_id=1066650798]
 
-[node name="CharacterBody2D" parent="." unique_id=540452287 instance=ExtResource("1_8gbba")]
-z_index = 1
-disable_mode = 2
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1268951509]
+visible = false
+position = Vector2(41, -23)
+navigation_polygon = SubResource("NavigationPolygon_8gbba")
 
-[node name="REFERENCE OBJECT" type="Polygon2D" parent="." unique_id=1877375485]
-position = Vector2(78, -55)
-polygon = PackedVector2Array(5, -37, 30, -36, 30, -24, 46, -44, 9, -47)
+[node name="Player" parent="." unique_id=540452287 instance=ExtResource("1_8gbba")]
+z_index = 1
+position = Vector2(50, -30)
+disable_mode = 2
 
 [node name="Pushable blocks" parent="." unique_id=186007028 instance=ExtResource("2_8gbba")]
 z_index = 1
-position = Vector2(-30, 0)
+position = Vector2(-54, -74)
 
 [node name="Walls" parent="." unique_id=730691274 instance=ExtResource("2_jjvhh")]
+position = Vector2(69, 44)
 
 [node name="Button" type="Area2D" parent="." unique_id=1259409961]
+position = Vector2(71, 89)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Button" unique_id=881675005]
-position = Vector2(171, 70)
+position = Vector2(-42, 19)
 shape = SubResource("RectangleShape2D_5hbe6")
 
 [node name="PLACEHOLDER ART" type="Polygon2D" parent="Button" unique_id=1599549320]
+position = Vector2(-212, -51)
 color = Color(1, 0.101960786, 0.12941177, 1)
 polygon = PackedVector2Array(161, 60, 181, 60, 181, 80, 161, 80)
 
-[node name="Path2D" type="Path2D" parent="." unique_id=671724388]
-position = Vector2(-23, 0)
-curve = SubResource("Curve2D_8gbba")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=378638831]
 
-[node name="Enemy" type="PathFollow2D" parent="Path2D" unique_id=385543104]
-position = Vector2(-15, 2)
-rotation = -3.009041
-
-[node name="Right" type="RayCast2D" parent="Path2D/Enemy" unique_id=502871409]
-target_position = Vector2(0, -50)
-
-[node name="Left" type="RayCast2D" parent="Path2D/Enemy" unique_id=1758689362]
-
-[node name="Forward" type="RayCast2D" parent="Path2D/Enemy" unique_id=588917647]
-target_position = Vector2(-50, 0)
-
-[node name="RigidBody2D" type="RigidBody2D" parent="Path2D/Enemy" unique_id=1645814455]
-gravity_scale = 0.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Path2D/Enemy/RigidBody2D" unique_id=1036107855]
-shape = SubResource("RectangleShape2D_xx5pe")
-
-[node name="PLACEHOLDER ART" type="Polygon2D" parent="Path2D/Enemy/RigidBody2D" unique_id=1860287026]
-color = Color(1, 1, 0.47843137, 1)
-polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+[node name="Enemy_Body" parent="." unique_id=1543340128 instance=ExtResource("4_jjvhh")]
+position = Vector2(-95, 35)

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cku1x6hhjelka"]
+
+[ext_resource type="Script" uid="uid://cqdt3blkfy3pc" path="res://Scripts/enemy.gd" id="1_h3ilw"]
+[ext_resource type="Script" uid="uid://bm2watomw087" path="res://Scripts/enemy_pathfollow.gd" id="2_elvw2"]
+
+[sub_resource type="Curve2D" id="Curve2D_h3ilw"]
+bake_interval = 0.01
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -223.74994, -59.999996, -69.2708, -46.10144, 69.2708, 46.10144, -79.999954, -63.749996, 0, 0, 0, 0, -77.499954, 27.499996, 68.98501, 45.7265, -68.98501, -45.7265, -223.74994, 26.249996, 0, 0, 0, 0, -223.74994, -59.999996)
+}
+point_count = 5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3ilw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kjpe2"]
+radius = 40.04997
+
+[node name="Enemy_Body" type="CharacterBody2D" unique_id=1543340128]
+script = ExtResource("1_h3ilw")
+
+[node name="Enemy_Navigation" type="NavigationAgent2D" parent="." unique_id=550834188]
+avoidance_enabled = true
+
+[node name="Enemy_Path" type="Path2D" parent="." unique_id=1728667643]
+position = Vector2(252.99997, 41)
+scale = Vector2(0.8, 0.8)
+curve = SubResource("Curve2D_h3ilw")
+
+[node name="Enemy_Pathfollow" type="PathFollow2D" parent="Enemy_Path" unique_id=317845854]
+position = Vector2(-223.74994, -59.999996)
+rotation = -0.58984685
+script = ExtResource("2_elvw2")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Enemy_Path/Enemy_Pathfollow" unique_id=46755421]
+position = Vector2(55, -2.4041265e-06)
+rotation = -1.5707964
+
+[node name="Enemy_Hitbox" type="CollisionShape2D" parent="Enemy_Path/Enemy_Pathfollow/CharacterBody2D" unique_id=68627394]
+position = Vector2(-9.094947e-13, 0)
+rotation = -3.009041
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_h3ilw")
+
+[node name="Enemy_Placeholder_Art" type="Polygon2D" parent="Enemy_Path/Enemy_Pathfollow/CharacterBody2D" unique_id=581446214]
+scale = Vector2(1.0000001, 1.0000001)
+color = Color(0.78039217, 0.78039217, 0, 1)
+polygon = PackedVector2Array(8.999999, 10.999999, 10.999999, -8.999999, -8.999999, -10.999999, -11.312729, 8.908773)
+
+[node name="Detector" type="Area2D" parent="Enemy_Path/Enemy_Pathfollow/CharacterBody2D" unique_id=2025080782]
+position = Vector2(-4.808253e-06, -4.2035082e-13)
+rotation = -3.1415925
+
+[node name="Detection_Radius" type="CollisionShape2D" parent="Enemy_Path/Enemy_Pathfollow/CharacterBody2D/Detector" unique_id=1897945841]
+light_mask = 0
+shape = SubResource("CircleShape2D_kjpe2")

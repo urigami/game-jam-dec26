@@ -16,7 +16,7 @@ func _physics_process(delta: float) -> void:
 			var push_direction := (global_position-body.global_position).normalized()
 			apply_central_force(push_strength*push_direction)
 			
-			if get_colliding_bodies() == []:
+			if get_colliding_bodies() == [target_character]:
 				apply_central_force(push_strength*-push_direction)
 	
 	
